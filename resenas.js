@@ -144,7 +144,7 @@ const RESENAS = [
     autor: "Benji Davies",
     edad: "Desde 4 años",
     resena:
-      "Muy arriba, en una nube de invierno, nace un pequeño copo de nieve. Mientras cae dando tumbos por el cielo, en la tierra una niña llamada Noa mira por la ventana y desea con todas sus ganas que nieve. Dos viajes se cruzan: el del copo, que baja sin apuro, y el de Noa, que espera con paciencia. Un álbum delicado para leer en días fríos, conversar sobre el clima, la espera y la idea de que cada copo —como cada persona— es único.",
+      "Muy arriba, en una nube de invierno, nace un pequeño copo de nieve. Mientras cae dando tumbos por el cielo, en la tierra una niña llamada Noelia mira por la ventana y desea con todas sus ganas que nieve. Dos viajes se cruzan: el del copo, que baja sin apuro, y el de Noelia, que espera con paciencia. Un álbum delicado para leer en días fríos, conversar sobre el clima, la espera y la idea de que cada copo —como cada persona— es único.",
     audio: "audios/copo-de-nieve.mp3",
   },
 ];
