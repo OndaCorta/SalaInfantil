@@ -137,4 +137,14 @@ const RESENAS = [
       "Ada es valiente de día, pero de noche los monstruos de sus pesadillas le quitan el sueño. Harta de tenerles miedo, decide enfrentarlos: los busca, los mira de cerca y hasta le planta una bofetada a un hombrecillo peludo. Un relato con humor sobre los miedos nocturnos, ideal para leer antes de dormir y conversar sobre esas cosas que se ven enormes cuando la pieza queda a oscuras.",
     audio: "audios/las-pesadillas-de-ada.mp3",
   },
+  {
+    id: "copo-de-nieve",
+    frecuencia: "107.3",
+    titulo: "Copo de Nieve",
+    autor: "Benji Davies",
+    edad: "Desde 4 años",
+    resena:
+      "Muy arriba, en una nube de invierno, nace un pequeño copo de nieve. Mientras cae dando tumbos por el cielo, en la tierra una niña llamada Noa mira por la ventana y desea con todas sus ganas que nieve. Dos viajes se cruzan: el del copo, que baja sin apuro, y el de Noa, que espera con paciencia. Un álbum delicado para leer en días fríos, conversar sobre el clima, la espera y la idea de que cada copo —como cada persona— es único.",
+    audio: "audios/copo-de-nieve.mp3",
+  },
 ];
