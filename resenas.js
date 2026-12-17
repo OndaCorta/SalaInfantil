@@ -48,6 +48,16 @@ const RESENAS = [
     audio: "audios/kiwala-y-la-luna.mp3",
   },
   {
+    id: "elal",
+    frecuencia: "90.5",
+    titulo: "Elal y los animales",
+    autor: "Ana María Pavez",
+    edad: "Desde 4 años",
+    resena:
+      "Elal es un niño pequeño que crece en medio de la naturaleza del sur. En su camino se encuentra con distintos animales y, al mirarlos con atención, aprende de su fuerza, su astucia y su manera de vivir en la tierra. Un relato inspirado en tradiciones de los pueblos originarios de la Patagonia, que invita a escuchar, observar y conversar sobre el vínculo entre las personas y los animales.",
+    audio: "audios/elal-y-los-animales.mp3",
+  },
+  {
     id: "luna",
     frecuencia: "91.5",
     titulo: "¿A qué sabe la Luna?",
@@ -66,6 +76,16 @@ const RESENAS = [
     resena:
       "Beto y Bella son una pareja de guacamayas que vive tranquila en la selva amazónica hasta que los seres humanos empiezan a talar y quemar su hogar. Sin más remedio, emprenden un largo viaje hacia el sur de Chile, donde deberán ganarse la confianza de los animales del bosque. Una historia sobre migración, acogida y empatía, ideal para conversar sobre quienes llegan a un lugar nuevo buscando una vida mejor.",
     audio: "audios/beto-y-bella-llegan-a-chile.mp3",
+  },
+  {
+    id: "el-calafate",
+    frecuencia: "94.1",
+    titulo: "El Calafate",
+    autor: "Ana María Pavez",
+    edad: "Desde 5 años",
+    resena:
+      "Una anciana tehuelche ya no puede seguir la marcha de su pueblo por la estepa patagónica y se queda atrás, al cuidado del invierno. Cuando vuelve la buena estación, en ese lugar aparece una planta espinuda cargada de frutos morados: el calafate. Una leyenda del sur de Chile que explica el origen de esta fruta y guarda una promesa conocida: quien come calafate, siempre regresa.",
+    audio: "audios/el-calafate.mp3",
   },
   {
     id: "papelucho",
@@ -136,6 +156,16 @@ const RESENAS = [
     resena:
       "Ada es valiente de día, pero de noche los monstruos de sus pesadillas le quitan el sueño. Harta de tenerles miedo, decide enfrentarlos: los busca, los mira de cerca y hasta le planta una bofetada a un hombrecillo peludo. Un relato con humor sobre los miedos nocturnos, ideal para leer antes de dormir y conversar sobre esas cosas que se ven enormes cuando la pieza queda a oscuras.",
     audio: "audios/las-pesadillas-de-ada.mp3",
+  },
+  {
+    id: "amigos",
+    frecuencia: "106.1",
+    titulo: "Amigos",
+    autor: "Caro Celis",
+    edad: "Desde 4 años",
+    resena:
+      "Un relato breve y cercano sobre la amistad, contado con la voz y la ternura que caracterizan a Caro Celis. Sus personajes descubren que estar con otros también es compartir juegos, escucharse y acompañarse en lo cotidiano. Una historia para conversar sobre lo que hacemos por quienes queremos y lo bien que se siente tener amigos.",
+    audio: "audios/amigos.mp3",
   },
   {
     id: "copo-de-nieve",
