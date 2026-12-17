@@ -68,6 +68,16 @@ const RESENAS = [
     audio: "audios/luna.mp3",
   },
   {
+    id: "kiwala-selva",
+    frecuencia: "92.3",
+    titulo: "Kiwala va a la selva",
+    autor: "Ana María Pavez",
+    edad: "Desde 4 años",
+    resena:
+      "Kiwala, la llama curiosa de los Andes, se anima a viajar hasta la selva. Entre hojas grandes, colores y ruidos nuevos, conoce animales muy distintos a los de su tierra y descubre que, aunque todo parezca raro al principio, se puede aprender mucho mirando y escuchando. Un cuento para conversar sobre la curiosidad, los viajes y la amistad entre seres diferentes.",
+    audio: "audios/kiwala-va-a-la-selva.mp3",
+  },
+  {
     id: "beto-y-bella",
     frecuencia: "93.3",
     titulo: "Beto y Bella llegan a Chile",
