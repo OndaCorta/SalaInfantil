@@ -40,8 +40,11 @@
   var anuncio = document.getElementById("anuncio");
   var botonTema = document.getElementById("boton-tema");
   var metaTema = document.getElementById("meta-tema");
+  var guia = document.getElementById("guia-diales");
+  var guiaResumen = document.getElementById("guia-resumen");
 
   var botones = [];
+  var enlacesGuia = [];
   var indiceActual = 0;
   var audioActual = null;
   var turno = 0;
@@ -168,6 +171,30 @@
       elegir(i);
     });
     return boton;
+  }
+
+  function pintarGuia() {
+    if (!guia) return;
+
+    if (guiaResumen) {
+      guiaResumen.textContent = "Ver los " + lista.length + " cuentos y sus diales";
+    }
+
+    lista.forEach(function (resena, i) {
+      var item = document.createElement("li");
+      var enlace = document.createElement("a");
+      enlace.className = "guia-enlace";
+      enlace.href = "#" + resena.id;
+      enlace.setAttribute(
+        "aria-label",
+        resena.frecuencia + " FM: " + resena.titulo
+      );
+      enlace.appendChild(crear("span", "guia-frecuencia", resena.frecuencia));
+      enlace.appendChild(crear("span", "guia-titulo", resena.titulo));
+      item.appendChild(enlace);
+      guia.appendChild(item);
+      enlacesGuia.push(enlace);
+    });
   }
 
   function pintarFicha(resena) {
@@ -449,6 +476,11 @@
       boton.tabIndex = activo ? 0 : -1;
     });
 
+    enlacesGuia.forEach(function (enlace, j) {
+      if (j === i) enlace.setAttribute("aria-current", "true");
+      else enlace.removeAttribute("aria-current");
+    });
+
     textoFrecuencia.textContent = resena.frecuencia;
     textoSintonizado.textContent = resena.titulo;
     contador.textContent = i + 1 + " / " + lista.length;
@@ -612,6 +644,8 @@
       estaciones.appendChild(boton);
       botones.push(boton);
     });
+
+    pintarGuia();
 
     estaciones.addEventListener("keydown", function (evento) {
       var tecla = evento.key;

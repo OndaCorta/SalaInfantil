@@ -604,6 +604,80 @@ audio {
   line-height: 1.4;
 }
 
+.guia {
+  margin: 0.7rem 0.2rem 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.86rem;
+}
+
+.guia summary {
+  display: list-item;
+  cursor: pointer;
+  color: var(--consola-texto);
+  font-weight: 700;
+  list-style: none;
+}
+
+.guia summary::-webkit-details-marker {
+  display: none;
+}
+
+.guia summary::after {
+  content: "▾";
+  margin-left: 0.4rem;
+  color: var(--ambar);
+}
+
+.guia[open] summary::after {
+  content: "▴";
+}
+
+.guia-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.6rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guia-enlace {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.32rem 0.45rem;
+  border-radius: 0.45rem;
+  color: var(--consola-suave);
+  text-decoration: none;
+}
+
+.guia-enlace:hover,
+.guia-enlace:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--consola-texto);
+}
+
+.guia-enlace[aria-current="true"] {
+  background: rgba(243, 181, 74, 0.14);
+  color: var(--consola-texto);
+}
+
+.guia-frecuencia {
+  flex: none;
+  color: var(--ambar);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.guia-titulo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ---------------- Ficha de la reseña ---------------- */
 
 .ficha {
@@ -1195,6 +1269,10 @@ audio {
 
   .pantalla {
     padding: 0.8rem 0.85rem 0.9rem;
+  }
+
+  .guia-lista {
+    grid-template-columns: 1fr;
   }
 
   .frecuencia {
