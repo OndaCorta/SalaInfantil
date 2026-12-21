@@ -38,6 +38,16 @@ const RESENAS = [
     audio: "audios/elmer.mp3",
   },
   {
+    id: "jirafo",
+    frecuencia: "88.9",
+    titulo: "Jirafo, el gato que quería alcanzar la luna",
+    autor: "Myriam Yagnam",
+    edad: "Desde 5 años",
+    resena:
+      "Jirafo es un gato que mira la Luna cada noche y se propone alcanzarla. Su empeño lo lleva a probar, a equivocarse y a volver a intentarlo, mientras descubre que el camino hacia lo que queremos también está lleno de hallazgos pequeños. Un cuento para conversar sobre los deseos grandes, la paciencia y las maneras de acortar las distancias.",
+    audio: "audios/jirafo.mp3",
+  },
+  {
     id: "kiwala",
     frecuencia: "89.7",
     titulo: "Kiwala y la Luna",
@@ -118,6 +128,16 @@ const RESENAS = [
     audio: "audios/pepito-y-sus-libruras.mp3",
   },
   {
+    id: "gatos-de-aurora",
+    frecuencia: "97.7",
+    titulo: "Los gatos de Aurora",
+    autor: "Leslie Leppe",
+    edad: "Desde 4 años",
+    resena:
+      "Aurora comparte su mundo con gatos, y cada uno tiene su manera de moverse, de mirar y de pedir cariño. El cuento se detiene en esos gestos mínimos que convierten a un animal en compañero de juegos y de casa. Una invitación a observar con calma y a conversar sobre cómo cuidamos a los seres que viven con nosotros.",
+    audio: "audios/los-gatos-de-aurora.mp3",
+  },
+  {
     id: "oruga",
     frecuencia: "98.7",
     titulo: "La oruga muy hambrienta",
@@ -126,6 +146,16 @@ const RESENAS = [
     resena:
       "Una oruga pequeñita sale del huevo con mucha hambre. Come hojas, frutas y hasta un pastel… y después de tanto comer, algo mágico ocurre. Un cuento para los más pequeños de la casa: cuenta los días de la semana, los números y, de paso, la historia de una transformación.",
     audio: "",
+  },
+  {
+    id: "bruja-aguja",
+    frecuencia: "99.5",
+    titulo: "La bruja aguja",
+    autor: "Ana María Güiraldes",
+    edad: "Desde 6 años",
+    resena:
+      "Una bruja con nombre de costura: Aguja. Entre hilos, agujas y hechizos, el relato se mueve en el mundo de los cuentos de hadas con humor y un lenguaje que invita a jugar con las palabras. Una lectura para conversar sobre las brujas de siempre y descubrir que cambiar una historia también es cosa de imaginar.",
+    audio: "audios/la-bruja-aguja.mp3",
   },
   {
     id: "don-croqueto",
@@ -148,6 +178,16 @@ const RESENAS = [
     audio: "audios/ratita-marita.mp3",
   },
   {
+    id: "princesa-de-sal",
+    frecuencia: "102.7",
+    titulo: "La princesa de sal",
+    autor: "Francesc Boada",
+    edad: "Desde 6 años",
+    resena:
+      "¿Qué pasaría si una princesa estuviera hecha de sal? Este cuento toma esa idea y la convierte en una fábula sobre lo frágil, lo valioso y lo que ocurre cuando alguien quiere proteger demasiado aquello que quiere. Un relato breve, con giros inesperados, para conversar sobre los cuidados y las distintas maneras de querer.",
+    audio: "audios/la-princesa-de-sal.mp3",
+  },
+  {
     id: "mampato",
     frecuencia: "103.7",
     titulo: "Las aventuras de Mampato en el Cruce de los Andes",
@@ -156,6 +196,16 @@ const RESENAS = [
     resena:
       "Mampato y Ogú viajan al Chile de la Independencia y se suman al Ejército de los Andes, justo cuando la columna cruza la cordillera rumbo a Chacabuco. En medio del frío y el cansancio, Mampato pierde su cinto espacio-temporal y queda atrapado en el pasado junto a su amigo. Una aventura histórica de Themo Lobos, con batallas, amistad y un montón de detalles para descubrir en cada página.",
     audio: "audios/mampato-cruce-de-los-andes.mp3",
+  },
+  {
+    id: "adela",
+    frecuencia: "104.5",
+    titulo: "Adela y los calcetines desaparecidos",
+    autor: "Florencia Herrera",
+    edad: "Desde 5 años",
+    resena:
+      "Adela es una niña ciega y, como cualquiera, tiene sus calcetines preferidos. Cuando desaparecen, se lanza a buscarlos con la ayuda de sus otros sentidos y de quienes la acompañan. Contada con humor y ternura, con troqueles que ayudan a entender su forma de mirar el mundo, esta historia abre una conversación sobre la discapacidad visual, la autonomía y las muchas maneras de orientarse.",
+    audio: "audios/adela-y-los-calcetines-desaparecidos.mp3",
   },
   {
     id: "ada",
@@ -176,6 +226,16 @@ const RESENAS = [
     resena:
       "Un relato breve y cercano sobre la amistad, contado con la voz y la ternura que caracterizan a Caro Celis. Sus personajes descubren que estar con otros también es compartir juegos, escucharse y acompañarse en lo cotidiano. Una historia para conversar sobre lo que hacemos por quienes queremos y lo bien que se siente tener amigos.",
     audio: "audios/amigos.mp3",
+  },
+  {
+    id: "travesuras-de-polita",
+    frecuencia: "106.7",
+    titulo: "Travesuras de Polita",
+    autor: "Alicia Morel",
+    edad: "Desde 6 años",
+    resena:
+      "Polita no busca complicaciones, pero las travesuras le salen al encuentro en la casa, en la escuela o con sus amigos. Alicia Morel escribe con un humor cercano, de esos que reconocemos en la vida diaria, y deja espacio para reírnos de los enredos sin perder cariño por quienes los protagonizan. Un cuento para conversar sobre los errores, las risas compartidas y cómo se arreglan las cosas después.",
+    audio: "audios/travesuras-de-polita.mp3",
   },
   {
     id: "copo-de-nieve",
