@@ -33,6 +33,9 @@ No hay que compilar ni instalar nada. GitHub Pages publica los archivos tal como
   frecuencia: "101.3",
   titulo: "Mi cuento",
   autor: "Nombre de la autora",
+  ilustrador: "Nombre del ilustrador",
+  editorial: "Nombre de la editorial",
+  anio: "2026",
   edad: "Desde 5 años",
   resena: "Una o dos ideas sobre el cuento, contadas con tus palabras.",
   audio: "audios/mi-cuento.mp3",
@@ -40,8 +43,9 @@ No hay que compilar ni instalar nada. GitHub Pages publica los archivos tal como
 ```
 
 3. Cambia todos los datos. La `frecuencia` ordena el dial: mientras más grande, más a la derecha.
-4. Si el audio todavía no está grabado, deja `audio: ""`. La ficha mostrará un aviso amable en vez del reproductor.
-5. Guarda los cambios. GitHub Pages actualiza el sitio en unos minutos.
+4. `ilustrador`, `editorial` y `anio` son **opcionales**: si no los sabes, borra esas tres líneas. Cuando están, aparecen como un crédito pequeño bajo el nombre de la autora.
+5. Si el audio todavía no está grabado, deja `audio: ""`. La ficha mostrará un aviso amable en vez del reproductor.
+6. Guarda los cambios. GitHub Pages actualiza el sitio en unos minutos.
 
 **Consejos para el texto**
 
@@ -99,6 +103,7 @@ Si el sitio se ve con una versión antigua, recarga con `Ctrl + F5`. La página 
 ## Accesibilidad y detalles pensados
 
 - El dial funciona con teclado: flechas, `Inicio` y `Fin`.
+- La guía de frecuencias permite buscar por título o autor y filtrar por edad. Los botones «Sorpréndeme» y «Siguiente cuento» tampoco pierden el cuento elegido: si había un filtro activo, lo limpian.
 - El reproductor tiene botón grande, barra de avance y tiempos; no depende de los controles pequeños del navegador.
 - Contraste alto, foco visible, textos con tipografía legible y respeto por `prefers-reduced-motion`.
 - Modo noche manual que se guarda en el navegador.

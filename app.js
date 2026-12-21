@@ -23,6 +23,9 @@
     resena.resena = resena.resena || "";
     resena.frecuencia = resena.frecuencia || String(88.1 + i);
     resena.audio = resena.audio || "";
+    resena.ilustrador = resena.ilustrador || "";
+    resena.editorial = resena.editorial || "";
+    resena.anio = resena.anio || "";
     if (!resena.id) resena.id = crearId(resena.titulo);
   });
 
@@ -42,9 +45,16 @@
   var metaTema = document.getElementById("meta-tema");
   var guia = document.getElementById("guia-diales");
   var guiaResumen = document.getElementById("guia-resumen");
+  var guiaBuscar = document.getElementById("busca-cuentos");
+  var guiaFiltros = document.getElementById("guia-filtros");
+  var guiaEstado = document.getElementById("guia-estado");
+  var guiaVacio = document.getElementById("guia-vacio");
 
   var botones = [];
   var enlacesGuia = [];
+  var itemsGuia = [];
+  var filtroEdad = "";
+  var ultimosSorpresa = [];
   var indiceActual = 0;
   var audioActual = null;
   var turno = 0;
@@ -60,6 +70,8 @@
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.2"/><circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none"/></svg>';
   var ICONO_COMPARTIR =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 10.7 7.2-4.2M8.4 13.3l7.2 4.2"/></svg>';
+  var ICONO_SIGUIENTE =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5v13l9-6.5-9-6.5Z"/><path d="M18.5 5.5v13"/></svg>';
 
   /* ---------- Utilidades ---------- */
 
@@ -173,6 +185,93 @@
     return boton;
   }
 
+  function normalizar(texto) {
+    return String(texto || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function numeroEdad(edad) {
+    var encontrado = /(\d+)/.exec(String(edad || ""));
+    return encontrado ? parseInt(encontrado[1], 10) : 99;
+  }
+
+  function actualizarChips() {
+    if (!guiaFiltros) return;
+    [].forEach.call(guiaFiltros.querySelectorAll("button"), function (boton) {
+      boton.setAttribute(
+        "aria-pressed",
+        boton.dataset.edad === filtroEdad ? "true" : "false"
+      );
+    });
+  }
+
+  function aplicarFiltroGuia() {
+    var busqueda = normalizar(guiaBuscar ? guiaBuscar.value : "");
+    var visibles = 0;
+
+    itemsGuia.forEach(function (item) {
+      var porEdad = !filtroEdad || item.edad === filtroEdad;
+      var porTexto = !busqueda || item.texto.indexOf(busqueda) !== -1;
+      var mostrar = porEdad && porTexto;
+      item.li.hidden = !mostrar;
+      if (mostrar) visibles += 1;
+    });
+
+    if (guiaEstado) {
+      guiaEstado.textContent = visibles + " de " + lista.length + " cuentos";
+    }
+    if (guiaVacio) guiaVacio.hidden = visibles !== 0;
+  }
+
+  function pintarFiltrosEdad() {
+    if (!guiaFiltros) return;
+
+    var edades = [];
+    lista.forEach(function (resena) {
+      if (resena.edad && edades.indexOf(resena.edad) === -1) edades.push(resena.edad);
+    });
+    edades.sort(function (a, b) {
+      return numeroEdad(a) - numeroEdad(b);
+    });
+
+    var opciones = [{ valor: "", texto: "Todas", etiqueta: "Todas las edades" }];
+    edades.forEach(function (edad) {
+      opciones.push({
+        valor: edad,
+        texto: numeroEdad(edad) + "+",
+        etiqueta: edad,
+      });
+    });
+
+    opciones.forEach(function (opcion) {
+      var boton = crear("button", "guia-chico", opcion.texto);
+      boton.type = "button";
+      boton.dataset.edad = opcion.valor;
+      boton.setAttribute("aria-label", opcion.etiqueta);
+      boton.setAttribute(
+        "aria-pressed",
+        opcion.valor === filtroEdad ? "true" : "false"
+      );
+      boton.addEventListener("click", function () {
+        filtroEdad = opcion.valor;
+        actualizarChips();
+        aplicarFiltroGuia();
+      });
+      guiaFiltros.appendChild(boton);
+    });
+  }
+
+  function asegurarGuiaVisible(i) {
+    var item = itemsGuia[i];
+    if (!item || !item.li.hidden) return;
+    if (guiaBuscar) guiaBuscar.value = "";
+    filtroEdad = "";
+    actualizarChips();
+    aplicarFiltroGuia();
+  }
+
   function pintarGuia() {
     if (!guia) return;
 
@@ -180,7 +279,7 @@
       guiaResumen.textContent = "Ver los " + lista.length + " cuentos y sus diales";
     }
 
-    lista.forEach(function (resena, i) {
+    lista.forEach(function (resena) {
       var item = document.createElement("li");
       var enlace = document.createElement("a");
       enlace.className = "guia-enlace";
@@ -194,7 +293,16 @@
       item.appendChild(enlace);
       guia.appendChild(item);
       enlacesGuia.push(enlace);
+      itemsGuia.push({
+        li: item,
+        texto: normalizar(resena.titulo + " " + resena.autor),
+        edad: resena.edad || "",
+      });
     });
+
+    pintarFiltrosEdad();
+    if (guiaBuscar) guiaBuscar.addEventListener("input", aplicarFiltroGuia);
+    aplicarFiltroGuia();
   }
 
   function pintarFicha(resena) {
@@ -220,6 +328,14 @@
     autor.appendChild(document.createTextNode("de "));
     autor.appendChild(crear("span", "", resena.autor));
     ficha.appendChild(autor);
+
+    var creditos = [];
+    if (resena.ilustrador) creditos.push("Ilustraciones de " + resena.ilustrador);
+    if (resena.editorial) creditos.push(resena.editorial);
+    if (resena.anio) creditos.push(String(resena.anio));
+    if (creditos.length) {
+      ficha.appendChild(crear("p", "ficha-creditos", creditos.join(" · ")));
+    }
 
     var etiquetas = crear("ul", "etiquetas");
     if (resena.edad) etiquetas.appendChild(crear("li", "", resena.edad));
@@ -439,12 +555,32 @@
     botonSorpresa.type = "button";
     botonSorpresa.innerHTML = ICONO_DADO + "<span>Sorpréndeme</span>";
     botonSorpresa.addEventListener("click", function () {
-      if (lista.length < 2) return;
-      var nuevo;
-      do {
-        nuevo = Math.floor(Math.random() * lista.length);
-      } while (nuevo === indiceActual);
+      var candidatos = [];
+      lista.forEach(function (opcion, j) {
+        if (!opcion.audio || j === indiceActual) return;
+        if (ultimosSorpresa.indexOf(j) !== -1) return;
+        candidatos.push(j);
+      });
+
+      if (!candidatos.length) {
+        lista.forEach(function (opcion, j) {
+          if (opcion.audio && j !== indiceActual) candidatos.push(j);
+        });
+      }
+      if (!candidatos.length) return;
+
+      var nuevo = candidatos[Math.floor(Math.random() * candidatos.length)];
+      ultimosSorpresa.push(nuevo);
+      if (ultimosSorpresa.length > 3) ultimosSorpresa.shift();
       elegir(nuevo);
+    });
+
+    var botonSiguiente = crear("button", "boton");
+    botonSiguiente.type = "button";
+    botonSiguiente.innerHTML = ICONO_SIGUIENTE + "<span>Siguiente cuento</span>";
+    botonSiguiente.setAttribute("aria-label", "Ir al siguiente cuento del dial");
+    botonSiguiente.addEventListener("click", function () {
+      elegir((indiceActual + 1) % lista.length);
     });
 
     var botonCompartir = crear("button", "boton");
@@ -455,6 +591,7 @@
     });
 
     acciones.appendChild(botonSorpresa);
+    acciones.appendChild(botonSiguiente);
     acciones.appendChild(botonCompartir);
     acciones.appendChild(avisoAccion);
     ficha.appendChild(acciones);
@@ -480,6 +617,7 @@
       if (j === i) enlace.setAttribute("aria-current", "true");
       else enlace.removeAttribute("aria-current");
     });
+    asegurarGuiaVisible(i);
 
     textoFrecuencia.textContent = resena.frecuencia;
     textoSintonizado.textContent = resena.titulo;

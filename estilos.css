@@ -633,6 +633,71 @@ audio {
   content: "▴";
 }
 
+.guia-controles {
+  margin-top: 0.65rem;
+}
+
+.guia-buscar {
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--consola-texto);
+  font: 500 0.86rem var(--texto);
+}
+
+.guia-buscar::placeholder {
+  color: var(--consola-suave);
+  opacity: 1;
+}
+
+.guia-buscar:focus-visible {
+  outline-color: var(--ambar);
+}
+
+.guia-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.guia-chico {
+  min-height: 1.9rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--consola-suave);
+  font: 700 0.75rem var(--texto);
+  cursor: pointer;
+}
+
+.guia-chico:hover {
+  border-color: var(--ambar);
+  color: var(--consola-texto);
+}
+
+.guia-chico[aria-pressed="true"] {
+  border-color: var(--ambar);
+  background: var(--ambar);
+  color: var(--consola);
+}
+
+.guia-estado {
+  margin: 0.45rem 0 0;
+  color: var(--consola-suave);
+  font-size: 0.75rem;
+}
+
+.guia-vacio {
+  margin: 0.6rem 0 0;
+  color: var(--consola-suave);
+  font-size: 0.8rem;
+}
+
 .guia-lista {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -712,6 +777,12 @@ audio {
 .ficha-autor span {
   color: var(--tinta);
   font-weight: 700;
+}
+
+.ficha-creditos {
+  margin: -0.55rem 0 0.9rem;
+  color: var(--tinta-2);
+  font-size: 0.85rem;
 }
 
 .etiquetas {

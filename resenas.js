@@ -202,6 +202,8 @@ const RESENAS = [
     frecuencia: "104.5",
     titulo: "Adela y los calcetines desaparecidos",
     autor: "Florencia Herrera",
+    ilustrador: "Bernardita Ojeda",
+    editorial: "Amanuta",
     edad: "Desde 5 años",
     resena:
       "Adela es una niña ciega y, como cualquiera, tiene sus calcetines preferidos. Cuando desaparecen, se lanza a buscarlos con la ayuda de sus otros sentidos y de quienes la acompañan. Contada con humor y ternura, con troqueles que ayudan a entender su forma de mirar el mundo, esta historia abre una conversación sobre la discapacidad visual, la autonomía y las muchas maneras de orientarse.",
