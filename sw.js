@@ -7,7 +7,7 @@
    estilos se sirven desde la copia local cuando es posible.
    ============================================================ */
 
-const VERSION = "onda-corta-v10";
+const VERSION = "onda-corta-v11";
 const CACHE = VERSION + "-estatico";
 
 const ARCHIVOS = [
