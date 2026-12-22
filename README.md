@@ -102,7 +102,7 @@ Si el sitio se ve con una versión antigua, recarga con `Ctrl + F5`. La página 
 
 ## Accesibilidad y detalles pensados
 
-- El dial funciona con teclado: flechas, `Inicio` y `Fin`.
+- Con el foco en el dial, funciona con teclado: flechas, `Inicio` y `Fin`.
 - La guía de frecuencias permite buscar por título o autor y filtrar por edad. Los botones «Sorpréndeme» y «Siguiente cuento» tampoco pierden el cuento elegido: si había un filtro activo, lo limpian.
 - El reproductor tiene botón grande, barra de avance y tiempos; no depende de los controles pequeños del navegador.
 - Contraste alto, foco visible, textos con tipografía legible y respeto por `prefers-reduced-motion`.
